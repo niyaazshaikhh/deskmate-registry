@@ -1,6 +1,17 @@
 # Contributing Models to DeskMate
 
-Community contributors can add model providers through three clean lanes depending on whether a built-in DeskMate protocol adapter already matches the upstream API.
+Contribute a provider integration to [DeskMate](https://github.com/niyaazshaikhh/deskmate), the BYOK host, or study the same format for a compatible host. Choose a declarative Tier 1 manifest when a reviewed adapter already implements the wire protocol. Use Tier 2 when your integration needs its own adapter.
+
+## What to include in a provider submission
+
+Add or update the provider's entry in [Provider reviews](./PROVIDER_REVIEWS.md). Include:
+
+- The provider, exact API and model IDs, protocol version, endpoint, and supported inputs, outputs, and settings.
+- Official API documentation, applicable terms and use policies, pricing and data-use sources, and the date reviewed. Explain account, test or trial, production, region, age, and audience restrictions that matter to the integration.
+- How users obtain authorized credentials, where the host stores them, how the adapter authenticates, and which services receive credentials and each kind of request data. Describe startup checks, proxies or other intermediaries, diagnostics, local persistence, and provider handling separately.
+- Known limitations, the checks you performed, and unresolved questions about distribution or implementation. Explain what behavior needs review and link to the relevant provider source. A disclosure or successful test does not resolve an implementation mismatch.
+
+A catalog listing grants no model access. Use synthetic inputs and test doubles for repeatable checks. For a live test, use an authorized account and check its terms, quotas, and charges. Keep real keys out of commits, issues, screenshots, logs, and shared configuration.
 
 ---
 
@@ -8,7 +19,7 @@ Community contributors can add model providers through three clean lanes dependi
 
 Use this lane when your provider speaks an existing DeskMate host protocol (`protocolAdapter`).
 
-1. Copy `manifests/example-tier1/manifest.json` into `manifests/<provider-id>/manifest.json`.
+1. Create `manifests/<provider-id>/manifest.json` using the [DeskMate manifest schema](https://github.com/niyaazshaikhh/deskmate/blob/main/MODEL_IMPLEMENTATION_GUIDE.md).
 2. Choose a lowercase provider slug `id` (`[a-z0-9-]`, max 64 chars, no Windows reserved device names like `con`, `nul`, `com1`).
 3. Ensure:
    - `endpoint` is public `https://` or `wss://` (or loopback-only for `-local` adapters).
@@ -24,7 +35,7 @@ Use this lane when your provider speaks an existing DeskMate host protocol (`pro
 
 Use this lane when your provider requires custom streaming, framing, or wire formatting.
 
-1. Copy `adapters/example-tier2/` to `adapters/<provider-id>/`.
+1. Create `adapters/<provider-id>/` with a standalone .NET 10 class library and `manifest.template.json`. See the [OpenAI Compatible integration](../adapters/openai-compatible/) for the layout.
 2. Reference **only** `DeskMate.Contracts` (`PrivateAssets="all"` / `ExcludeAssets="runtime"`). Never bundle host binaries (`DeskMate.App`, `DeskMate.Application`, `DeskMate.Domain`) inside your adapter output.
 3. Implement a `public sealed class` inheriting `IModelProtocolAdapter` with a public parameterless constructor:
    - Never log credentials, transcripts, audio buffers, or screen frames.

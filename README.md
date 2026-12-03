@@ -1,6 +1,10 @@
-# DeskMate Provider Registry Template
+# DeskMate Provider Registry
 
-Starter blueprint for publishing a curated, cryptographically verified open-source provider registry (`index.json`, Tier 1 JSON manifests, and Tier 2 signed C# `.dll` adapters) for DeskMate.
+This repository publishes provider and model integrations as Tier 1 JSON manifests and Tier 2 signed C# adapter packs. Use the source to learn how model APIs work, test an integration, or contribute support to [DeskMate](https://github.com/niyaazshaikhh/deskmate). You can also adapt integrations for another app or platform that supports the format, subject to the applicable licensing and provider terms. Check reuse rights before redistributing source or binary artifacts.
+
+DeskMate is a **bring-your-own-key (BYOK)** Windows app. **Model → Browse** shows the [public registry catalog](https://deskmate-registry.pages.dev/index.json). **Download** verifies and installs the provider integration. Starting a live session uses the credentials you supply to contact the provider directly.
+
+A listing grants no account, subscription, credits, or model access. Use your own authorized credentials and follow the terms for your provider, account, region, and intended use. Provider charges can apply to practical use and live tests. Keep keys out of commits, issues, screenshots, logs, and shared configuration. [DeskMate's browse, download, and session flow](https://github.com/niyaazshaikhh/deskmate/blob/main/API.md#using-the-provider-registry) · [Provider reviews and data flow](./docs/PROVIDER_REVIEWS.md)
 
 ## Three-Lane Trust Model
 
@@ -20,13 +24,18 @@ DeskMate loads external providers through three strict lanes:
 
 ## Repository Layout
 
-- `manifests/<provider-id>/manifest.json` — Declarative Tier 1 manifests (`manifests/example-tier1/` starter included).
-- `adapters/<provider-id>/` — Open-source Tier 2 `.NET 10` C# adapter projects compiled solely against the NuGet `DeskMate.Contracts` package (`adapters/example-tier2/` starter included).
+- `manifests/<provider-id>/manifest.json` contains declarative Tier 1 manifests.
+- `adapters/<provider-id>/` contains Tier 2 .NET 10 projects that build against `DeskMate.Contracts`. See [OpenAI Compatible](./adapters/openai-compatible/) and [Google Gemini](./adapters/google-gemini/).
+- [Provider reviews](./docs/PROVIDER_REVIEWS.md) document the APIs, applicable terms, and unresolved implementation questions.
 - `scripts/Sign-Pack.ps1` — Zero-dependency PowerShell + .NET `ECDsa` script for ECDSA P-256 key generation, `.dll` + `manifest.json` validation/signing, and deterministic `dist/index.json` emission.
 - `.github/workflows/pr-validate.yml` — PR check building all adapters and validating all manifests.
 - `.github/workflows/publish-registry.yml` — Main-branch pipeline that compiles adapters, signs `.dll` packs using `DESKMATE_SIGNING_PRIVATE_KEY_PEM`, attaches GitHub build provenance attestations, builds `dist/`, and deploys to Cloudflare Pages.
 
-## Quick Setup
+## Contribute an integration
+
+Start with the [contributor guide](./docs/CONTRIBUTING_MODELS.md). It covers API sources and terms, credential and request handling, known limitations, and local verification.
+
+## Publish a registry instance
 
 1. Generate a maintainer ECDSA P-256 signing keypair:
    ```powershell
@@ -36,7 +45,5 @@ DeskMate loads external providers through three strict lanes:
 3. Update `Origin` in `.github/workflows/publish-registry.yml` to your custom public HTTPS domain (never `example.com`).
 4. Build/validate locally before opening a PR:
    ```powershell
-   pwsh ./scripts/Sign-Pack.ps1 -ValidateOnly -Origin https://providers.deskmate.dev
+   pwsh ./scripts/Sign-Pack.ps1 -ValidateOnly -Origin https://deskmate-registry.pages.dev
    ```
-
-See [`docs/CONTRIBUTING_MODELS.md`](./docs/CONTRIBUTING_MODELS.md) for contributor instructions across all three lanes.
