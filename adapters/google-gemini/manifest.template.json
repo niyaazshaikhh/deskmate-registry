@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "id": "google-gemini",
+  "displayName": "Google Gemini",
+  "manifestVersion": "1.0.0",
+  "minAppVersion": "0.1.0",
+  "protocolAdapter": "gemini-live-bidi",
+  "endpoint": "wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent",
+  "auth": {
+    "mode": "QueryParam",
+    "credentialKey": "google-gemini",
+    "headerOrParamName": "key"
+  },
+  "termsUrl": "https://aistudio.google.com/docs/terms",
+  "sourceUrl": "https://github.com/niyaazshaikhh/deskmate-registry/tree/main/adapters/google-gemini",
+  "summary": "Streams voice and screen frames over the Gemini Live WebSocket API for professional or business use. Google may use unpaid inputs and replies to improve its services, and human reviewers may see them. Avoid sending sensitive, confidential, or personal data. Paid usage can incur charges and Google may retain content briefly for safety or legal purposes. Clients offered in the EEA, Switzerland, or the UK must use Paid Services.",
+  "adapterPack": {
+    "assemblyFile": "DeskMate.Providers.GeminiLive.dll",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "minContractVersion": "0.1.0"
+  },
+  "models": [
+    {
+      "id": "gemini-3.8-live-extended-thinking",
+      "displayName": "Gemini 3.8 Live (Extended Thinking)",
+      "description": "Live text and screen guidance with adjustable background reasoning.",
+      "capabilities": ["Live audio", "Text + images", "Extended reasoning"],
+      "supportedExtendedThinkingLevels": ["Low", "Medium", "High"],
+      "defaultExtendedThinkingLevel": "Low",
+      "isRecommended": false,
+      "settingDefinitions": [
+        {
+          "key": "thinkingLevel",
+          "label": "Thinking level",
+          "kind": "Choice",
+          "defaultValue": "low",
+          "allowedValues": ["low", "medium", "high"]
+        }
+      ]
+    },
+    {
+      "id": "gemini-3.8-live",
+      "displayName": "Gemini 3.8 Live",
+      "description": "Live text and screen guidance.",
+      "capabilities": ["Live audio", "Text + images"],
+      "supportedExtendedThinkingLevels": [],
+      "defaultExtendedThinkingLevel": null,
+      "isRecommended": false
+    }
+  ]
+}
