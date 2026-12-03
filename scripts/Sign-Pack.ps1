@@ -83,7 +83,8 @@ if (-not $ValidateOnly) {
 [System.Security.Cryptography.ECDsa]$signingKey = $null
 if (-not [string]::IsNullOrWhiteSpace($PrivateKeyPem)) {
     $signingKey = [System.Security.Cryptography.ECDsa]::Create()
-    $signingKey.ImportFromPem($PrivateKeyPem)
+    if (-not ('DeskMateEcdsaHelper' -as [type])) { Add-Type -TypeDefinition 'using System.Security.Cryptography; public static class DeskMateEcdsaHelper { public static void ImportPem(ECDsa k, string pem) => k.ImportFromPem(pem); public static byte[] SignSha256(ECDsa k, byte[] d) => k.SignData(d, HashAlgorithmName.SHA256); }' }
+    [DeskMateEcdsaHelper]::ImportPem($signingKey, $PrivateKeyPem)
 }
 
 try {
@@ -196,7 +197,7 @@ try {
                 throw "DESKMATE_SIGNING_PRIVATE_KEY_PEM is required when publishing Tier 2 adapter packs."
             }
 
-            $sigBytes = $signingKey.SignData($dllBytes, [System.Security.Cryptography.HashAlgorithmName]::SHA256)
+            $sigBytes = [DeskMateEcdsaHelper]::SignSha256($signingKey, $dllBytes)
             $sigBase64 = [Convert]::ToBase64String($sigBytes)
 
             $manifest.adapterPack.sha256 = $dllSha
