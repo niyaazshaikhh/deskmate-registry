@@ -88,7 +88,7 @@ if (-not [string]::IsNullOrWhiteSpace($PrivateKeyPem)) {
 }
 
 try {
-    $providersOut = New-Object System.Collections.Generic.List[object]
+    $providersOut = [System.Collections.Generic.List[object]]::new()
     $seenIds = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::OrdinalIgnoreCase)
 
     # 1. Process declarative Tier 1 manifests under manifests/*/manifest.json
@@ -248,7 +248,7 @@ try {
         $indexObj = [ordered]@{
             schemaVersion  = 1
             publishedAtUtc = [DateTimeOffset]::UtcNow.ToString("O")
-            providers      = @($providersOut)
+            providers      = $providersOut.ToArray()
         }
         $indexJson = $indexObj | ConvertTo-Json -Depth 16
         [System.IO.File]::WriteAllText((Join-Path $distPath "index.json"), $indexJson, $Utf8NoBom)
