@@ -52,6 +52,21 @@ function Get-LowerSha256([byte[]]$Bytes) {
     return ([System.BitConverter]::ToString($hash)).Replace('-', '').ToLowerInvariant()
 }
 
+function ConvertTo-IndexModels($Models) {
+    foreach ($model in $Models) {
+        $properties = $model.PSObject.Properties
+        [ordered]@{
+            id                              = $model.id
+            displayName                     = $model.displayName
+            description                     = $model.description
+            capabilities                    = @($model.capabilities)
+            supportedExtendedThinkingLevels = @($properties['supportedExtendedThinkingLevels']?.Value ?? @())
+            defaultExtendedThinkingLevel    = $properties['defaultExtendedThinkingLevel']?.Value
+            isRecommended                   = [bool]($properties['isRecommended']?.Value)
+        }
+    }
+}
+
 if ($NewKeyPair) {
     $ecdsa = [System.Security.Cryptography.ECDsa]::Create([System.Security.Cryptography.ECCurve]::NamedCurves.nistP256)
     try {
@@ -136,17 +151,7 @@ try {
                 minAppVersion   = $manifest.minAppVersion
                 protocolAdapter = $manifest.protocolAdapter
                 termsUrl        = $manifest.termsUrl
-                models          = @($manifest.models | ForEach-Object {
-                    [ordered]@{
-                        id                              = $_.id
-                        displayName                     = $_.displayName
-                        description                     = $_.description
-                        capabilities                    = @($_.capabilities)
-                        supportedExtendedThinkingLevels = @($_.supportedExtendedThinkingLevels)
-                        defaultExtendedThinkingLevel    = $_.defaultExtendedThinkingLevel
-                        isRecommended                   = [bool]$_.isRecommended
-                    }
-                })
+                models          = @(ConvertTo-IndexModels $manifest.models)
             }
             if ($manifest.PSObject.Properties['sourceUrl'] -and -not [string]::IsNullOrWhiteSpace($manifest.sourceUrl)) {
                 $entry.sourceUrl = $manifest.sourceUrl
@@ -183,6 +188,8 @@ try {
                 throw "adapterPack.assemblyFile '$assemblyFileName' must be a filename-only .dll."
             }
 
+            # Validate the same model projection used for publication before skipping signing.
+            $indexModels = @(ConvertTo-IndexModels $manifest.models)
             if ($ValidateOnly) {
                 continue
             }
@@ -228,17 +235,7 @@ try {
                 minAppVersion        = $manifest.minAppVersion
                 protocolAdapter      = $manifest.protocolAdapter
                 termsUrl             = $manifest.termsUrl
-                models               = @($manifest.models | ForEach-Object {
-                    [ordered]@{
-                        id                              = $_.id
-                        displayName                     = $_.displayName
-                        description                     = $_.description
-                        capabilities                    = @($_.capabilities)
-                        supportedExtendedThinkingLevels = @($_.supportedExtendedThinkingLevels)
-                        defaultExtendedThinkingLevel    = $_.defaultExtendedThinkingLevel
-                        isRecommended                   = [bool]$_.isRecommended
-                    }
-                })
+                models               = $indexModels
             }
             if ($manifest.PSObject.Properties['sourceUrl'] -and -not [string]::IsNullOrWhiteSpace($manifest.sourceUrl)) {
                 $entry.sourceUrl = $manifest.sourceUrl
