@@ -23,7 +23,7 @@
     {
       "id": "gemini-3.8-live-extended-thinking",
       "displayName": "Gemini 3.8 Live (Extended Thinking)",
-      "description": "Live text and screen guidance with adjustable background reasoning.",
+      "description": "Live text and screen guidance with adjustable background reasoning. Local testing.",
       "capabilities": ["Live audio", "Text + images", "Extended reasoning"],
       "supportedExtendedThinkingLevels": ["Low", "Medium", "High"],
       "defaultExtendedThinkingLevel": "Low",
@@ -41,7 +41,7 @@
     {
       "id": "gemini-3.8-live",
       "displayName": "Gemini 3.8 Live",
-      "description": "Live text and screen guidance.",
+      "description": "Live text and screen guidance. Local testing.",
       "capabilities": ["Live audio", "Text + images"],
       "supportedExtendedThinkingLevels": [],
       "defaultExtendedThinkingLevel": null,

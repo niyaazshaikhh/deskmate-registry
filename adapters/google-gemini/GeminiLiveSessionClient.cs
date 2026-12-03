@@ -1,3 +1,4 @@
+// Ported from DeskMate under Apache-2.0. The registry port uses BCL JSON payload types for collectible loading.
 using System.Buffers;
 using System.Net.WebSockets;
 using System.Runtime.CompilerServices;

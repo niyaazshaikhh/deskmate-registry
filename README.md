@@ -6,6 +6,17 @@ DeskMate is a **bring-your-own-key (BYOK)** Windows app. **Model → Browse** sh
 
 A listing grants no account, subscription, credits, or model access. Use your own authorized credentials and follow the terms for your provider, account, region, and intended use. Provider charges can apply to practical use and live tests. Keep keys out of commits, issues, screenshots, logs, and shared configuration. [DeskMate's browse, download, and session flow](https://github.com/niyaazshaikhh/deskmate/blob/main/API.md#using-the-provider-registry) · [Provider reviews and data flow](./docs/PROVIDER_REVIEWS.md)
 
+## Published adapters
+
+Both adapters are BYOK. Each manifest's `termsUrl` links to the terms for that provider's API.
+
+| Adapter | API terms |
+| --- | --- |
+| [Google Gemini](./adapters/google-gemini/) | [Gemini API Additional Terms](https://aistudio.google.com/docs/terms) |
+| [OpenAI Compatible](./adapters/openai-compatible/) | [OpenAI Services Agreement](https://openai.com/policies/services-agreement/) |
+
+The Google Gemini adapter is ported from DeskMate under the [Apache 2.0 license](./adapters/google-gemini/LICENSE).
+
 ## Three-Lane Trust Model
 
 DeskMate loads external providers through three strict lanes:
