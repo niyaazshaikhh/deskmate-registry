@@ -81,6 +81,11 @@ internal sealed class GeminiLiveSessionClient(IGeminiLiveTransport transport) : 
     {
         var config = new Dictionary<string, object> { ["responseModalities"] = new[] { "AUDIO" } };
         var isGemini4Live = request.Model.Id == GeminiLiveBidiAdapter.Gemini4LiveModel;
+        if (isGemini4Live)
+        {
+            AddSpeechConfig(config, request);
+        }
+
         if (!isGemini4Live && request.Model.Id != GeminiLiveBidiAdapter.ExtendedModel)
         {
             return config;
@@ -111,6 +116,35 @@ internal sealed class GeminiLiveSessionClient(IGeminiLiveTransport transport) : 
             ["thinkingLevel"] = isGemini4Live ? level.ToUpperInvariant() : level
         };
         return config;
+    }
+
+    private static void AddSpeechConfig(Dictionary<string, object> config, ModelSessionStartRequest request)
+    {
+        const string optionKey = "voice";
+        if (!request.ModelOptions.TryGetValue(optionKey, out var value))
+        {
+            return;
+        }
+
+        var definition = ModelOptionSecurity.FindDefinition(request.Model, optionKey);
+        if (definition is not { Kind: ModelSettingKind.Choice } ||
+            !ModelOptionSecurity.TryNormalizeValue(definition, value, out var voice))
+        {
+            throw new GeminiLiveException("Choose a supported voice for this model.");
+        }
+
+        if (voice is null)
+        {
+            return;
+        }
+
+        config["speechConfig"] = new Dictionary<string, object>
+        {
+            ["voiceConfig"] = new Dictionary<string, object>
+            {
+                ["prebuiltVoiceConfig"] = new Dictionary<string, string> { ["voiceName"] = voice }
+            }
+        };
     }
 
     public Task SendTextAsync(string text, bool interruptActiveGeneration = false, CancellationToken cancellationToken = default)

@@ -35,6 +35,13 @@
           "kind": "Choice",
           "defaultValue": "minimal",
           "allowedValues": ["minimal", "low", "medium", "high"]
+        },
+        {
+          "key": "voice",
+          "label": "Voice",
+          "kind": "Choice",
+          "defaultValue": "Zephyr",
+          "allowedValues": ["Zephyr", "Kore", "Puck", "Aoede", "Charon", "Fenrir"]
         }
       ]
     },
