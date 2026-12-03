@@ -44,7 +44,13 @@ DeskMate loads external providers through three strict lanes:
 
 ## Contribute an integration
 
-Start with the [contributor guide](./docs/CONTRIBUTING_MODELS.md). It covers API sources and terms, credential and request handling, known limitations, and local verification.
+For a Tier 2 adapter targeting `net10.0`, add this `PackageReference` inside an `<ItemGroup>` in the adapter project. Use version `0.1.0` of [`DeskMate.Contracts` on NuGet](https://www.nuget.org/packages/DeskMate.Contracts).
+
+```xml
+<PackageReference ExcludeAssets="runtime" Include="DeskMate.Contracts" PrivateAssets="all" Version="0.1.0"/>
+```
+
+`ExcludeAssets="runtime"` keeps `DeskMate.Contracts.dll` out of the adapter output so the plug-in uses the host’s shared assembly. `PrivateAssets="all"` prevents NuGet from passing the contracts dependency to consumers of the adapter. The [contributor guide](./docs/CONTRIBUTING_MODELS.md) covers the optional .NET CLI setup, API terms, credential handling, and local verification.
 
 ## Publish a registry instance
 

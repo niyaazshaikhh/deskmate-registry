@@ -35,8 +35,16 @@ Use this lane when your provider speaks an existing DeskMate host protocol (`pro
 
 Use this lane when your provider requires custom streaming, framing, or wire formatting.
 
-1. Create `adapters/<provider-id>/` with a standalone .NET 10 class library and `manifest.template.json`. See the [OpenAI Compatible integration](../adapters/openai-compatible/) for the layout.
-2. Reference **only** `DeskMate.Contracts` (`PrivateAssets="all"` / `ExcludeAssets="runtime"`). Never bundle host binaries (`DeskMate.App`, `DeskMate.Application`, `DeskMate.Domain`) inside your adapter output.
+1. Create `adapters/<provider-id>/` with a standalone `net10.0` class library and `manifest.template.json`. See the [OpenAI Compatible integration](../adapters/openai-compatible/) for the layout.
+2. Add this `PackageReference` inside an `<ItemGroup>` in the adapter project. Use version `0.1.0` of [`DeskMate.Contracts` on NuGet](https://www.nuget.org/packages/DeskMate.Contracts).
+
+   ```xml
+   <PackageReference ExcludeAssets="runtime" Include="DeskMate.Contracts" PrivateAssets="all" Version="0.1.0"/>
+   ```
+
+   `ExcludeAssets="runtime"` keeps `DeskMate.Contracts.dll` out of the adapter output so the plug-in uses the host’s shared assembly. `PrivateAssets="all"` prevents NuGet from passing the contracts dependency to consumers of the adapter. Keep host assemblies out of the pack and compile only against the published contracts.
+
+   On a new adapter project, you can use `dotnet package add DeskMate.Contracts --version 0.1.0 --no-restore` to create the reference. Add `ExcludeAssets` and `PrivateAssets` as shown before restoring or building.
 3. Implement a `public sealed class` inheriting `IModelProtocolAdapter` with a public parameterless constructor:
    - Never log credentials, transcripts, audio buffers, or screen frames.
    - Disable automatic HTTP redirects (`AllowAutoRedirect = false`) and verify target hosts/addresses against `ProviderEndpointPolicy`.
