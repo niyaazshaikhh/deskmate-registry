@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "id": "xai-grok-voice",
+  "displayName": "xAI Grok Voice",
+  "manifestVersion": "1.0.0",
+  "minAppVersion": "0.1.0",
+  "protocolAdapter": "xai-grok-voice-ws",
+  "endpoint": "wss://api.x.ai/v1/realtime",
+  "auth": {
+    "mode": "BearerHeader",
+    "credentialKey": "xai-grok-voice"
+  },
+  "termsUrl": "https://x.ai/legal/terms-of-service",
+  "sourceUrl": "https://github.com/niyaazshaikhh/deskmate-registry/tree/main/adapters/xai-grok-voice",
+  "summary": "Sends microphone audio and typed prompts directly to xAI for real-time voice and text replies. The Grok Voice API accepts no screen images. Usage may incur charges.",
+  "adapterPack": {
+    "assemblyFile": "DeskMate.Providers.XaiGrokVoice.dll",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "minContractVersion": "0.1.0"
+  },
+  "models": [
+    {
+      "id": "grok-voice-latest",
+      "displayName": "Grok Voice 3.0",
+      "description": "Real-time reasoning with voice and typed text. Screen images are unavailable.",
+      "isRecommended": true,
+      "capabilities": ["Live audio", "Text", "Extended reasoning"],
+      "supportedExtendedThinkingLevels": ["High"],
+      "defaultExtendedThinkingLevel": "High",
+      "settingDefinitions": [
+        {
+          "key": "voice",
+          "label": "Voice",
+          "kind": "Choice",
+          "defaultValue": "eve",
+          "allowedValues": ["eve", "ara", "rex", "sal", "leo"]
+        },
+        {
+          "key": "webSearch",
+          "label": "Web search",
+          "kind": "Choice",
+          "defaultValue": "Off",
+          "allowedValues": ["Off", "On"]
+        }
+      ]
+    }
+  ]
+}
