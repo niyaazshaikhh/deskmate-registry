@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "google-gemini",
   "displayName": "Google Gemini",
-  "manifestVersion": "1.0.0",
+  "manifestVersion": "1.1.0",
   "minAppVersion": "0.1.0",
   "protocolAdapter": "gemini-live-bidi",
   "endpoint": "wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent",
@@ -21,9 +21,27 @@
   },
   "models": [
     {
+      "id": "gemini-4-live",
+      "displayName": "Gemini 4 Live",
+      "description": "Live voice and screen guidance with adjustable reasoning effort.",
+      "capabilities": ["Live audio", "Text + images", "Extended reasoning"],
+      "supportedExtendedThinkingLevels": ["Low", "Medium", "High"],
+      "defaultExtendedThinkingLevel": "Low",
+      "isRecommended": true,
+      "settingDefinitions": [
+        {
+          "key": "thinkingLevel",
+          "label": "Thinking level",
+          "kind": "Choice",
+          "defaultValue": "minimal",
+          "allowedValues": ["minimal", "low", "medium", "high"]
+        }
+      ]
+    },
+    {
       "id": "gemini-3.8-live-extended-thinking",
       "displayName": "Gemini 3.8 Live (Extended Thinking)",
-      "description": "Live text and screen guidance with adjustable background reasoning. Local testing.",
+      "description": "Live text and screen guidance with adjustable background reasoning.",
       "capabilities": ["Live audio", "Text + images", "Extended reasoning"],
       "supportedExtendedThinkingLevels": ["Low", "Medium", "High"],
       "defaultExtendedThinkingLevel": "Low",
@@ -41,7 +59,7 @@
     {
       "id": "gemini-3.8-live",
       "displayName": "Gemini 3.8 Live",
-      "description": "Live text and screen guidance. Local testing.",
+      "description": "Live text and screen guidance.",
       "capabilities": ["Live audio", "Text + images"],
       "supportedExtendedThinkingLevels": [],
       "defaultExtendedThinkingLevel": null,

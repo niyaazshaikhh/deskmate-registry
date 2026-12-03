@@ -7,6 +7,7 @@ namespace DeskMate.Providers.GeminiLive;
 public sealed class GeminiLiveBidiAdapter : IModelProtocolAdapter
 {
     public const string ProtocolId = "gemini-live-bidi";
+    internal const string Gemini4LiveModel = "gemini-4-live";
     internal const string ExtendedModel = "gemini-3.8-live-extended-thinking";
     internal static readonly Uri Endpoint = new(
         "wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent");
@@ -27,7 +28,7 @@ public sealed class GeminiLiveBidiAdapter : IModelProtocolAdapter
 
     internal static bool Accepts(ProviderCatalogEntry provider, ModelCatalogEntry model) =>
         provider.Id == "google-gemini" && provider.ProtocolAdapter == ProtocolId &&
-        model.Id is ExtendedModel or "gemini-3.8-live" &&
+        model.Id is Gemini4LiveModel or ExtendedModel or "gemini-3.8-live" &&
         model.ProviderId == provider.Id && provider.Models.Any(entry => entry.Id == model.Id) &&
         Uri.TryCreate(provider.Endpoint, UriKind.Absolute, out var endpoint) &&
         string.Equals(endpoint.AbsoluteUri, Endpoint.AbsoluteUri, StringComparison.Ordinal) &&

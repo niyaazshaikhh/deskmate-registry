@@ -4,6 +4,7 @@ using System.Net.WebSockets;
 using System.Runtime.CompilerServices;
 using System.Text.Json;
 using DeskMate.Application.Providers;
+using DeskMate.Domain;
 using DeskMate.Domain.Session;
 
 namespace DeskMate.Providers.GeminiLive;
@@ -30,19 +31,7 @@ internal sealed class GeminiLiveSessionClient(IGeminiLiveTransport transport) : 
             throw new GeminiLiveException("The provider configuration or API key is missing or invalid.");
         }
 
-        var generationConfig = new Dictionary<string, object> { ["responseModalities"] = new[] { "AUDIO" } };
-        if (request.Model.Id == GeminiLiveBidiAdapter.ExtendedModel)
-        {
-            var level = request.ModelOptions.TryGetValue("thinkingLevel", out var configured)
-                ? configured
-                : request.ThinkingLevel?.ToString().ToLowerInvariant() ?? "low";
-            if (level is not ("low" or "medium" or "high"))
-            {
-                throw new GeminiLiveException("Choose a supported thinking level for this model.");
-            }
-
-            generationConfig["thinkingConfig"] = new Dictionary<string, string> { ["thinkingLevel"] = level };
-        }
+        var generationConfig = CreateGenerationConfig(request);
 
         using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
         timeout.CancelAfter(SetupTimeout);
@@ -69,7 +58,9 @@ internal sealed class GeminiLiveSessionClient(IGeminiLiveTransport transport) : 
             }, timeout.Token).ConfigureAwait(false);
 
             using var message = await ReadMessageAsync(timeout.Token).ConfigureAwait(false);
-            if (!message.RootElement.TryGetProperty("setupComplete", out var setup) || setup.ValueKind != JsonValueKind.Object)
+            if (message.RootElement.ValueKind != JsonValueKind.Object ||
+                !message.RootElement.TryGetProperty("setupComplete", out var setup) ||
+                setup.ValueKind != JsonValueKind.Object)
             {
                 throw new GeminiLiveException("The provider did not confirm setup. Check model access and account quota.");
             }
@@ -84,6 +75,42 @@ internal sealed class GeminiLiveSessionClient(IGeminiLiveTransport transport) : 
         {
             throw new GeminiLiveException("Could not complete the live provider connection.");
         }
+    }
+
+    private static Dictionary<string, object> CreateGenerationConfig(ModelSessionStartRequest request)
+    {
+        var config = new Dictionary<string, object> { ["responseModalities"] = new[] { "AUDIO" } };
+        var isGemini4Live = request.Model.Id == GeminiLiveBidiAdapter.Gemini4LiveModel;
+        if (!isGemini4Live && request.Model.Id != GeminiLiveBidiAdapter.ExtendedModel)
+        {
+            return config;
+        }
+
+        var hostLevel = request.ThinkingLevel;
+        // The host contract uses Low as its fastest setting. Gemini 4 Live defaults to Minimal.
+        var level = isGemini4Live && (hostLevel is null or ExtendedThinkingLevel.Low)
+            ? "minimal"
+            : hostLevel?.ToString().ToLowerInvariant() ?? "low";
+        if (request.ModelOptions.TryGetValue("thinkingLevel", out var configured))
+        {
+            level = isGemini4Live ? configured?.Trim().ToLowerInvariant() : configured;
+        }
+
+        if (isGemini4Live && level == "minimal")
+        {
+            return config;
+        }
+
+        if (level is not ("low" or "medium" or "high"))
+        {
+            throw new GeminiLiveException("Choose a supported thinking level for this model.");
+        }
+
+        config["thinkingConfig"] = new Dictionary<string, string>
+        {
+            ["thinkingLevel"] = isGemini4Live ? level.ToUpperInvariant() : level
+        };
+        return config;
     }
 
     public Task SendTextAsync(string text, bool interruptActiveGeneration = false, CancellationToken cancellationToken = default)
