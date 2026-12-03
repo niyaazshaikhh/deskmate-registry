@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "id": "openai-realtime",
+  "displayName": "OpenAI Realtime",
+  "manifestVersion": "1.0.0",
+  "minAppVersion": "0.1.0",
+  "protocolAdapter": "openai-realtime-ws",
+  "endpoint": "wss://api.openai.com/v1/realtime",
+  "auth": {
+    "mode": "BearerHeader",
+    "credentialKey": "openai-realtime"
+  },
+  "termsUrl": "https://openai.com/policies/terms-of-use",
+  "sourceUrl": "https://github.com/niyaazshaikhh/deskmate-registry/tree/main/adapters/openai-realtime",
+  "summary": "Sends microphone audio, typed prompts, and eligible shared-screen snapshots directly to OpenAI for live voice and text replies using your API key. Usage may incur charges.",
+  "adapterPack": {
+    "assemblyFile": "DeskMate.Providers.OpenAiRealtime.dll",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "minContractVersion": "0.1.0"
+  },
+  "models": [
+    {
+      "id": "gpt-realtime-2.1",
+      "displayName": "GPT Realtime 2.1",
+      "description": "Live voice and screen guidance with adjustable reasoning effort.",
+      "capabilities": ["Live audio", "Text + images", "Extended reasoning", "Streaming"],
+      "supportedExtendedThinkingLevels": ["Low", "Medium", "High"],
+      "defaultExtendedThinkingLevel": "Low",
+      "isRecommended": true,
+      "settingDefinitions": [
+        {
+          "key": "voice",
+          "label": "Voice",
+          "kind": "Choice",
+          "defaultValue": "marin",
+          "allowedValues": ["marin", "cedar", "alloy", "ash", "ballad", "coral", "echo", "sage", "shimmer", "verse"]
+        },
+        {
+          "key": "turnDetection",
+          "label": "Turn detection",
+          "kind": "Choice",
+          "defaultValue": "semantic_vad",
+          "allowedValues": ["semantic_vad", "server_vad"]
+        }
+      ]
+    },
+    {
+      "id": "gpt-realtime-2.1-mini",
+      "displayName": "GPT Realtime 2.1 Mini",
+      "description": "Live voice and screen guidance with adjustable reasoning effort at lower cost.",
+      "capabilities": ["Live audio", "Text + images", "Extended reasoning", "Streaming"],
+      "supportedExtendedThinkingLevels": ["Low", "Medium", "High"],
+      "defaultExtendedThinkingLevel": "Low",
+      "isRecommended": false,
+      "settingDefinitions": [
+        {
+          "key": "voice",
+          "label": "Voice",
+          "kind": "Choice",
+          "defaultValue": "marin",
+          "allowedValues": ["marin", "cedar", "alloy", "ash", "ballad", "coral", "echo", "sage", "shimmer", "verse"]
+        },
+        {
+          "key": "turnDetection",
+          "label": "Turn detection",
+          "kind": "Choice",
+          "defaultValue": "semantic_vad",
+          "allowedValues": ["semantic_vad", "server_vad"]
+        }
+      ]
+    }
+  ]
+}

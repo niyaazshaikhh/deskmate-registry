@@ -14,7 +14,10 @@ All adapters are BYOK. Each manifest's `termsUrl` links to the terms for that pr
 | --- | --- |
 | [Google Gemini](./adapters/google-gemini/) | [Gemini API Additional Terms](https://aistudio.google.com/docs/terms) |
 | [OpenAI Compatible](./adapters/openai-compatible/) | [OpenAI Services Agreement](https://openai.com/policies/services-agreement/) |
+| [OpenAI Realtime](./adapters/openai-realtime/) | [OpenAI Terms of Use](https://openai.com/policies/terms-of-use) |
 | [Qwen Omni Realtime](./adapters/qwen-omni-realtime/) | [Alibaba Cloud International Terms of Use](https://www.alibabacloud.com/help/en/legal/latest/alibaba-cloud-international-website-terms-of-use-alibaba-cloud-international-website-terms-of-use) |
+
+OpenAI Realtime streams voice and text replies from GPT Realtime 2.1 and GPT Realtime 2.1 Mini. It holds the latest shared-screen JPEG in memory and sends snapshots only on typed prompts or speech starts, with a 2.5-second minimum interval. DeskMate 0.1.0 exposes reasoning effort in its model picker and uses the default Marin voice and semantic voice activity detection unless model options are supplied by the host. [OpenAI Realtime conversation guide](https://developers.openai.com/api/docs/guides/realtime-conversations)
 
 The Qwen pack defaults to Qwen 3.5 Omni Plus Realtime in Singapore. Qwen 3.8 Omni Flash Realtime requires a Model Studio workspace ID. Use an API key for the selected region and workspace. The adapter reads the per-model `region`, `voice`, and `workspaceId` options provided by the host. DeskMate 0.1.0 has no desktop controls for these options. The WebSocket API buffers screen frames alongside audio for speech turns. [Model Studio WebSocket guide](https://www.alibabacloud.com/help/en/model-studio/omni-realtime-websocket-access)
 
@@ -39,7 +42,7 @@ DeskMate loads external providers through three strict lanes:
 ## Repository Layout
 
 - `manifests/<provider-id>/manifest.json` contains declarative Tier 1 manifests.
-- `adapters/<provider-id>/` contains Tier 2 .NET 10 projects that build against `DeskMate.Contracts`. See [OpenAI Compatible](./adapters/openai-compatible/), [Google Gemini](./adapters/google-gemini/), and [Qwen Omni Realtime](./adapters/qwen-omni-realtime/).
+- `adapters/<provider-id>/` contains Tier 2 .NET 10 projects that build against `DeskMate.Contracts`. See [OpenAI Compatible](./adapters/openai-compatible/), [OpenAI Realtime](./adapters/openai-realtime/), [Google Gemini](./adapters/google-gemini/), and [Qwen Omni Realtime](./adapters/qwen-omni-realtime/).
 - [Provider reviews](./docs/PROVIDER_REVIEWS.md) document the APIs, applicable terms, and unresolved implementation questions.
 - `scripts/Sign-Pack.ps1` — Zero-dependency PowerShell + .NET `ECDsa` script for ECDSA P-256 key generation, `.dll` + `manifest.json` validation/signing, and deterministic `dist/index.json` emission.
 - `.github/workflows/pr-validate.yml` — PR check building all adapters and validating all manifests.

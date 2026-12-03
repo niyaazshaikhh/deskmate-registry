@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "openai-compatible",
   "displayName": "OpenAI Compatible",
-  "manifestVersion": "1.0.0",
+  "manifestVersion": "1.0.1",
   "minAppVersion": "0.1.0",
   "protocolAdapter": "openai-compatible-chat",
   "endpoint": "https://api.openai.com/v1",
@@ -20,7 +20,7 @@
   },
   "models": [
     {
-      "id": "gpt-5-4-mini",
+      "id": "gpt-5.4-mini",
       "apiModelPath": "gpt-5.4-mini",
       "displayName": "GPT-5.4 mini",
       "description": "Text and screen guidance with adjustable reasoning effort.",
