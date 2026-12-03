@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "id": "qwen-omni-realtime",
+  "displayName": "Qwen Omni Realtime",
+  "manifestVersion": "1.0.0",
+  "minAppVersion": "0.1.0",
+  "protocolAdapter": "qwen-omni-realtime-ws",
+  "endpoint": "wss://dashscope-intl.aliyuncs.com/api-ws/v1/realtime",
+  "auth": {
+    "mode": "BearerHeader",
+    "credentialKey": "qwen-omni-realtime"
+  },
+  "termsUrl": "https://www.alibabacloud.com/help/en/legal/latest/alibaba-cloud-international-website-terms-of-use-alibaba-cloud-international-website-terms-of-use",
+  "sourceUrl": "https://github.com/niyaazshaikhh/deskmate-registry/tree/main/adapters/qwen-omni-realtime",
+  "summary": "Sends microphone audio, typed prompts, and shared-screen JPEG frames directly to Alibaba Cloud Model Studio for live audio and text replies. Use a Model Studio API key for the selected region. Usage may incur charges.",
+  "adapterPack": {
+    "assemblyFile": "DeskMate.Providers.QwenOmniRealtime.dll",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "minContractVersion": "0.1.0"
+  },
+  "models": [
+    {
+      "id": "qwen3.5-omni-plus-realtime",
+      "displayName": "Qwen 3.5 Omni Plus Realtime",
+      "description": "Live voice and screen guidance using a regional Model Studio API key.",
+      "capabilities": ["Live audio", "Text + images", "Streaming"],
+      "isRecommended": true,
+      "settingDefinitions": [
+        {
+          "key": "region",
+          "label": "Region",
+          "kind": "Choice",
+          "defaultValue": "Singapore",
+          "allowedValues": ["Singapore", "Beijing"]
+        },
+        {
+          "key": "voice",
+          "label": "Voice",
+          "kind": "Choice",
+          "defaultValue": "Tina",
+          "allowedValues": ["Tina", "Serena", "Ryan", "Jennifer", "Aiden"]
+        }
+      ]
+    },
+    {
+      "id": "qwen3.8-omni-flash-realtime",
+      "displayName": "Qwen 3.8 Omni Flash Realtime",
+      "description": "Live voice and screen guidance using a Model Studio workspace.",
+      "capabilities": ["Live audio", "Text + images", "Streaming"],
+      "isRecommended": false,
+      "settingDefinitions": [
+        {
+          "key": "region",
+          "label": "Region",
+          "kind": "Choice",
+          "defaultValue": "Singapore",
+          "allowedValues": ["Singapore", "Beijing"]
+        },
+        {
+          "key": "voice",
+          "label": "Voice",
+          "kind": "Choice",
+          "defaultValue": "Tina",
+          "allowedValues": ["Tina", "Serena", "Ryan", "Jennifer", "Aiden"]
+        },
+        {
+          "key": "workspaceId",
+          "label": "Workspace ID",
+          "kind": "Text",
+          "defaultValue": "",
+          "description": "Required for this model. Use the Alibaba Cloud Model Studio workspace ID for the selected region."
+        }
+      ]
+    }
+  ]
+}
