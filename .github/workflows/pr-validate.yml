@@ -44,4 +44,4 @@ jobs:
 
       - name: Validate provider manifests and schemas
         shell: pwsh
-        run: ./scripts/Sign-Pack.ps1 -ValidateOnly -Origin https://providers.deskmate.dev
+        run: ./scripts/Sign-Pack.ps1 -ValidateOnly -Origin https://deskmate-registry.pages.dev

@@ -10,8 +10,8 @@ param(
     [switch]$ValidateOnly,
     [string]$RootDirectory = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path,
     [string]$OutputDirectory = "dist",
-    [string]$Origin = "https://providers.deskmate.dev",
-    [string]$PrivateKeyPem = $env:DESKMATE_SIGNING_PRIVATE_KEY_PEM
+    [string]$Origin = "https://deskmate-registry.pages.dev",
+    [string]$PrivateKeyPem
 )
 
 Set-StrictMode -Version Latest
@@ -81,7 +81,10 @@ if (-not $ValidateOnly) {
 }
 
 [System.Security.Cryptography.ECDsa]$signingKey = $null
-if (-not [string]::IsNullOrWhiteSpace($PrivateKeyPem)) {
+if (-not $ValidateOnly -and -not $PSBoundParameters.ContainsKey('PrivateKeyPem')) {
+    $PrivateKeyPem = $env:DESKMATE_SIGNING_PRIVATE_KEY_PEM
+}
+if (-not $ValidateOnly -and -not [string]::IsNullOrWhiteSpace($PrivateKeyPem)) {
     $signingKey = [System.Security.Cryptography.ECDsa]::Create()
     if (-not ('DeskMateEcdsaHelper' -as [type])) { Add-Type -TypeDefinition 'using System.Security.Cryptography; public static class DeskMateEcdsaHelper { public static void ImportPem(ECDsa k, string pem) => k.ImportFromPem(pem); public static byte[] SignSha256(ECDsa k, byte[] d) => k.SignData(d, HashAlgorithmName.SHA256); }' }
     [DeskMateEcdsaHelper]::ImportPem($signingKey, $PrivateKeyPem)
