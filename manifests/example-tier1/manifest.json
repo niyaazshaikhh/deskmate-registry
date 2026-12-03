@@ -11,7 +11,7 @@
     "mode": "BearerHeader"
   },
   "termsUrl": "https://community-ai.deskmate.dev/terms",
-  "sourceUrl": "https://github.com/deskmate-app/deskmate-registry/tree/main/manifests/example-community-ai",
+  "sourceUrl": "https://github.com/niyaazshaikhh/deskmate-registry/tree/main/manifests/example-community-ai",
   "summary": "Community Tier 1 JSON manifest template using DeskMate's built-in protocol boundary.",
   "models": [
     {

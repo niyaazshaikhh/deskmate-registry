@@ -11,7 +11,7 @@
     "mode": "BearerHeader"
   },
   "termsUrl": "https://example-tier2.deskmate.dev/terms",
-  "sourceUrl": "https://github.com/deskmate-app/deskmate-registry/tree/main/adapters/example-tier2",
+  "sourceUrl": "https://github.com/niyaazshaikhh/deskmate-registry/tree/main/adapters/example-tier2",
   "summary": "Skeleton open-source Tier 2 compiled protocol adapter referencing DeskMate.Contracts.",
   "adapterPack": {
     "assemblyFile": "ExampleProviderAdapter.dll",
